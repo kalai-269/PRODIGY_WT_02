@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Fire Stopwatch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: radial-gradient(circle at top, #1a1a1a, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #fff;
+    }
+
+    .container {
+        width: 340px;
+        background: linear-gradient(160deg, #0f0f0f, #1c1c1c);
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 0 25px #ff9800;
+        border: 2px solid #ff9800;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        color: #ff9800;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px #ff9800;
+    }
+
+    .time {
+        font-size: 42px;
+        font-weight: bold;
+        padding: 15px;
+        background: #000;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: inset 0 0 15px #ff9800;
+        letter-spacing: 2px;
+    }
+
+    .buttons button {
+        padding: 10px 15px;
+        margin: 6px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .start { background: #00e676; color: #000; }
+    .pause { background: #ffc107; color: #000; }
+    .reset { background: #f44336; color: #fff; }
+    .lap   { background: #2196f3; color: #fff; }
+
+    .buttons button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 10px currentColor;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+        max-height: 120px;
+        overflow-y: auto;
+    }
+
+    ul li {
+        background: #111;
+        padding: 8px;
+        border-radius: 8px;
+        margin-bottom: 6px;
+        border-left: 4px solid #ff9800;
+        font-size: 14px;
+    }
+
+    .footer {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #aaa;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2> STOPWATCH</h2>
+
+    <div class="time" id="display">00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="start()">START</button>
+        <button class="pause" onclick="pause()">PAUSE</button>
+        <button class="reset" onclick="reset()">RESET</button>
+        <button class="lap" onclick="lap()">LAP</button>
+    </div>
+
+    <ul id="laps"></ul>
+</div>
+
+<script>
+    let h = 0, m = 0, s = 0;
+    let timer = null;
+
+    function update() {
+        document.getElementById("display").innerText =
+            String(h).padStart(2, '0') + ":" +
+            String(m).padStart(2, '0') + ":" +
+            String(s).padStart(2, '0');
+    }
+
+    function start() {
+        if (timer) return;
+        timer = setInterval(() => {
+            s++;
+            if (s === 60) { s = 0; m++; }
+            if (m === 60) { m = 0; h++; }
+            update();
+        }, 1000);
+    }
+
+    function pause() {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    function reset() {
+        pause();
+        h = m = s = 0;
+        update();
+        document.getElementById("laps").innerHTML = "";
+    }
+
+    function lap() {
+        if (!timer) return;
+        const li = document.createElement("li");
+        li.innerText = "Lap → " + document.getElementById("display").innerText;
+        document.getElementById("laps").appendChild(li);
+    }
+</script>
+
+</body>
+</html>
